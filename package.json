@@ -1,0 +1,289 @@
+{
+  "name": "zovo-pre-commit-hooks-auditor",
+  "displayName": "Pre-commit & Husky Auditor",
+  "description": "Inspect .pre-commit-config.yaml, lefthook.yml and .lintstagedrc.json offline in VS Code: unpinned revs, shell safety, secret bypasses and hygiene.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-pre-commit-hooks-auditor"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-pre-commit-hooks-auditor/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-pre-commit-hooks-auditor#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "pre-commit",
+    "husky",
+    "lefthook",
+    "lint-staged",
+    "git-hooks",
+    "supply-chain",
+    "security",
+    "audit",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-precommithooks.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-precommithooks.viewer",
+        "displayName": "Pre-commit & Husky Auditor",
+        "selector": [
+          { "filenamePattern": ".pre-commit-config.yaml" },
+          { "filenamePattern": ".pre-commit-config.yml" },
+          { "filenamePattern": "lefthook.yml" },
+          { "filenamePattern": "lefthook.yaml" },
+          { "filenamePattern": ".lefthook.yml" },
+          { "filenamePattern": ".lintstagedrc.json" },
+          { "filenamePattern": ".commitlintrc.json" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoPreCommitHooks.openWith",
+        "title": "Open in Pre-commit & Husky Auditor",
+        "category": "Pre-commit & Husky Auditor",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "zovoPreCommitHooks.openSample",
+        "title": "Open the Sample Pre-commit Config",
+        "category": "Pre-commit & Husky Auditor"
+      },
+      {
+        "command": "zovoPreCommitHooks.openWalkthrough",
+        "title": "Get Started",
+        "category": "Pre-commit & Husky Auditor"
+      },
+      {
+        "command": "zovoPreCommitHooks.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Pre-commit & Husky Auditor"
+      },
+      {
+        "command": "zovoPreCommitHooks.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Pre-commit & Husky Auditor"
+      },
+      {
+        "command": "zovoPreCommitHooks.auditPreCommitHooks",
+        "title": "Audit Git hook config (Pro, 1 free try)",
+        "category": "Pre-commit & Husky Auditor"
+      },
+      {
+        "command": "zovoPreCommitHooks.diffPreCommitHooks",
+        "title": "Compare two Git hook configs (Pro, 1 free try)",
+        "category": "Pre-commit & Husky Auditor"
+      },
+      {
+        "command": "zovoPreCommitHooks.exportPreCommitInventory",
+        "title": "Export Git hook config report (Pro, 1 free try)",
+        "category": "Pre-commit & Husky Auditor"
+      },
+      {
+        "command": "zovoPreCommitHooks.zovoPro.auditPreCommitHooks",
+        "title": "Zovo Pro: Audit Git hook config"
+      },
+      {
+        "command": "zovoPreCommitHooks.zovoPro.diffPreCommitHooks",
+        "title": "Zovo Pro: Compare two Git hook configs"
+      },
+      {
+        "command": "zovoPreCommitHooks.zovoPro.exportPreCommitInventory",
+        "title": "Zovo Pro: Export Git hook config report"
+      },
+      {
+        "command": "zovoPreCommitHooks.zovoTitle.auditPreCommitHooks",
+        "title": "Zovo Pro: Audit Git hook config"
+      },
+      {
+        "command": "zovoPreCommitHooks.zovoTitle.diffPreCommitHooks",
+        "title": "Zovo Pro: Compare two Git hook configs"
+      },
+      {
+        "command": "zovoPreCommitHooks.zovoTitle.exportPreCommitInventory",
+        "title": "Zovo Pro: Export Git hook config report"
+      },
+      {
+        "command": "zovoPreCommitHooks.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPreCommitHooks.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPreCommitHooks.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPreCommitHooks.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPreCommitHooks.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPreCommitHooks.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPreCommitHooks.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoPreCommitHooks.zovoTitle.auditPreCommitHooks",
+          "when": "activeCustomEditorId == 'zovo-precommithooks.viewer' && config.zovoPreCommitHooks.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoPreCommitHooks.zovoTitle.diffPreCommitHooks",
+          "when": "activeCustomEditorId == 'zovo-precommithooks.viewer' && config.zovoPreCommitHooks.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoPreCommitHooks.zovoTitle.exportPreCommitInventory",
+          "when": "activeCustomEditorId == 'zovo-precommithooks.viewer' && config.zovoPreCommitHooks.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoPreCommitHooks.openWith",
+          "when": "resourceFilename =~ /^(\\.pre-commit-config\\.ya?ml|\\.?lefthook\\.ya?ml|\\.lintstagedrc\\.json|\\.commitlintrc\\.json)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoPreCommitHooks.zovoPro.auditPreCommitHooks",
+          "when": "resourceFilename =~ /^(\\.pre-commit-config\\.ya?ml|\\.?lefthook\\.ya?ml|\\.lintstagedrc\\.json|\\.commitlintrc\\.json)$/i && !explorerResourceIsFolder && config.zovoPreCommitHooks.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoPreCommitHooks.zovoPro.diffPreCommitHooks",
+          "when": "resourceFilename =~ /^(\\.pre-commit-config\\.ya?ml|\\.?lefthook\\.ya?ml|\\.lintstagedrc\\.json|\\.commitlintrc\\.json)$/i && !explorerResourceIsFolder && config.zovoPreCommitHooks.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoPreCommitHooks.zovoPro.exportPreCommitInventory",
+          "when": "resourceFilename =~ /^(\\.pre-commit-config\\.ya?ml|\\.?lefthook\\.ya?ml|\\.lintstagedrc\\.json|\\.commitlintrc\\.json)$/i && !explorerResourceIsFolder && config.zovoPreCommitHooks.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoPreCommitHooks.auditPreCommitHooks", "when": "config.zovoPreCommitHooks.showProTools" },
+        { "command": "zovoPreCommitHooks.diffPreCommitHooks", "when": "config.zovoPreCommitHooks.showProTools" },
+        { "command": "zovoPreCommitHooks.exportPreCommitInventory", "when": "config.zovoPreCommitHooks.showProTools" },
+        { "command": "zovoPreCommitHooks.zovoPro.auditPreCommitHooks", "when": "false" },
+        { "command": "zovoPreCommitHooks.zovoPro.diffPreCommitHooks", "when": "false" },
+        { "command": "zovoPreCommitHooks.zovoPro.exportPreCommitInventory", "when": "false" },
+        { "command": "zovoPreCommitHooks.zovoTitle.auditPreCommitHooks", "when": "false" },
+        { "command": "zovoPreCommitHooks.zovoTitle.diffPreCommitHooks", "when": "false" },
+        { "command": "zovoPreCommitHooks.zovoTitle.exportPreCommitInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Pre-commit & Husky Auditor",
+      "properties": {
+        "zovoPreCommitHooks.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Git hook config files up to this size open in Pre-commit & Husky Auditor."
+        },
+        "zovoPreCommitHooks.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed repos, hooks, settings and findings shown on one page."
+        },
+        "zovoPreCommitHooks.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (config audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoPreCommitHooks.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Git hook config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoPreCommitHooks.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.precommithooks.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoPreCommitHooks.start",
+        "title": "Get started with Pre-commit & Husky Auditor",
+        "description": "Inspect .pre-commit-config.yaml, lefthook.yml and .lintstagedrc.json offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Git hook config",
+            "description": "Click any .pre-commit-config.yaml, lefthook.yml or .lintstagedrc.json file in the Explorer, or run Open in Pre-commit & Husky Auditor.\n[Open the sample pre-commit config](command:zovoPreCommitHooks.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A .pre-commit-config.yaml file open in the viewer showing hook repositories, pinned revisions, shell safety checks and supply-chain findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoPreCommitHooks.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
